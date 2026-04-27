@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produtos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+  <div class="container-header">
+          <nav>
+            <ul>
+                <li><a href="./produtos.html">Gerenciador</a></li>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="sobre.html">Sobre nós</a></li>
+              </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!--  -->
+    <main>
+      <div class="container">
+        <h2>Gerenciador de produtos</h2>
+        <!-- Formulário -->
+        <section class="form-section">
+          <h2>Adicionar ou Editar Produto</h2>
+          <form id="produtoForm">
+            <div class="form-group">
+              <label for="nome">Nome do Produto:</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Ex: Notebook Gamer"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="preco">Preço (R$):</label>
+              <input
+                type="number"
+                id="preco"
+                name="preco"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="estoque">Estoque:</label>
+              <input
+                type="number"
+                id="estoque"
+                name="estoque"
+                min="0"
+                placeholder="0"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Categoria:</label>
+              <input
+                type="text"
+                id="categoria"
+                name="categoria"
+                placeholder="Ex: Informática, Papelaria"
+                required
+              />
+            </div>
+
+            <div class="form-buttons">
+              <button type="submit" class="btn btn-primary">
+                Salvar Produto
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnLimpar">
+                Limpar Formulário
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- listagem -->
+        <section class="list-section">
+          <h2>Lista de Produtos</h2>
+
+          <div class="list-controls">
+            <button class="btn btn-success" id="btnRecarregar">
+              ↻ Recarregar Lista
+            </button>
+            <div class="search-box">
+              <select id="searchType" title="Selecionar tipo de busca">
+                <option value="nome">Buscar por Nome</option>
+                <option value="id">Buscar por ID</option>
+              </select>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Digite o valor para buscar..."
+              />
+              <button class="btn btn-primary" id="btnBuscar">Buscar</button>
+            </div>
+          </div>
+
+          <div
+            id="loadingMessage"
+            class="message message-info"
+          >
+            Carregando produtos...
+          </div>
+
+          <div id="emptyMessage" class="message message-info">
+            Nenhum produto cadastrado. Adicione um novo produto usando o
+            formulário acima.
+          </div>
+
+          <div id="produtosList" class="produtos-table-container">
+            <!-- Tabela será preenchida via JavaScript -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- footer -->
+    <footer>
+      <p>
+        &copy; 2026 - Sistema de Gestão de Produtos | Desenvolvido para Alunos
+        de Desenvolvimento de Sistemas
+      </p>
+    </footer>
+
+    <!-- Modal de Mensagens -->
+    <div id="modalMessage" class="modal-message">
+      <div class="modal-content">
+        <p id="modalText"></p>
+        <button class="btn btn-primary" onclick="fecharModal()">Fechar</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
